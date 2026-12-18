@@ -209,6 +209,10 @@
   window.nxLogin = loginModal;
   window.nxLogout = logout;
   window.IC_BACKEND = { ready, uid, isAdmin, meta, login, logout, sb };
+  window.IC_MM = {
+    async find(rp, name) { await ready; const r = await sb.rpc("mm_find", { p_rp: rp | 0, p_name: name || "" }); if (r.error) throw r.error; return r.data; },
+    async leave() { try { await ready; await sb.rpc("mm_leave"); } catch (e) {} },
+  };
   ready.then(() => { if (document.body) accountChip(); else addEventListener("DOMContentLoaded", accountChip); });
 
   // ---------- import de l'export claude.ai (admin, une seule fois) ----------
