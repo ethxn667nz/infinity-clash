@@ -182,7 +182,7 @@
       <div class="ic-logo">∞</div><h3>Connexion</h3><p>Pour jouer en ligne, apparaître au classement et retrouver ta progression sur tous tes appareils.</p>
       <button class="ic-btn discord" data-p="discord">${ICON.discord}<span>Continuer avec Discord</span></button>
       <button class="ic-btn google" data-p="google">${ICON.google}<span>Continuer avec Google</span></button>
-      <small>Contre le bot, pas besoin de compte. Tu peux aussi garder ta progression actuelle avec ton code joueur (Profil).</small></div>`;
+      <small>Contre le bot, pas besoin de compte. Tu peux aussi garder ta progression actuelle avec ton code joueur (Profil).</small><small class="ic-lg"><a href="/confidentialite" target="_blank" rel="noopener">Confidentialité</a> · <a href="/mentions-legales" target="_blank" rel="noopener">Mentions légales</a></small></div>`;
     document.body.appendChild(m);
     m.querySelector(".ic-x").onclick = () => m.remove();
     m.onclick = e => { if (e.target === m) m.remove(); };
