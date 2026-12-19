@@ -3,6 +3,10 @@
   "rewrites": [
     {
       "source": "/_blob/:id",
+      "destination": "/:id"
+    },
+    {
+      "source": "/_sb/:id",
       "destination": "https://zhdcdnomhcognswughiq.supabase.co/storage/v1/object/public/art/:id"
     }
   ],
@@ -21,7 +25,7 @@
       ]
     },
     {
-      "source": "/_blob/(.*)",
+      "source": "/:id([0-9a-f]{32})",
       "headers": [
         {
           "key": "Content-Type",
@@ -30,7 +34,34 @@
       ]
     },
     {
+      "source": "/_blob/:id([0-9a-f]{32})",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/webp"
+        }
+      ]
+    },
+    {
+      "source": "/0707142b8dcee72caaba0a66e45d1f8b",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain"
+        }
+      ]
+    },
+    {
       "source": "/_blob/0707142b8dcee72caaba0a66e45d1f8b",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain"
+        }
+      ]
+    },
+    {
+      "source": "/ff81e2f14b8dae26df2a507937f67cde",
       "headers": [
         {
           "key": "Content-Type",

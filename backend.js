@@ -209,6 +209,14 @@
   window.nxLogin = loginModal;
   window.nxLogout = logout;
   window.IC_BACKEND = { ready, uid, isAdmin, meta, login, logout, sb };
+
+  // Images : servies par Vercel (fichiers à la racine) ; si absente, repli sur Supabase via /_sb/
+  document.addEventListener("error", (e) => {
+    const el = e.target;
+    if (el && el.tagName === "IMG" && el.src && el.src.indexOf("/_blob/") >= 0 && !el.dataset.sbfb) {
+      el.dataset.sbfb = "1"; el.src = el.src.replace("/_blob/", "/_sb/");
+    }
+  }, true);
   window.IC_MM = {
     async find(rp, name) { await ready; const r = await sb.rpc("mm_find", { p_rp: rp | 0, p_name: name || "" }); if (r.error) throw r.error; return r.data; },
     async leave() { try { await ready; await sb.rpc("mm_leave"); } catch (e) {} },
